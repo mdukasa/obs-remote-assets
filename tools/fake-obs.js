@@ -74,6 +74,14 @@
     close() {}
   }
   window.WebSocket = FakeWS;
+  // The Buttons tab: obs-remote's server reads dock buttons from OBS's scene collection file (/api/dock-buttons).
+  // The demo has no server, so answer that one request here; every other fetch goes on as before.
+  const dock = [["Slides on screen", "Screens"], ["Screen off", "Screens"], ["Lectern lights", "Hall"], ["House lights", "Hall"], ["Play intro", ""]];
+  const realFetch = window.fetch.bind(window);
+  window.fetch = (url, opts) => String(url).startsWith("/api/dock-buttons")
+    ? Promise.resolve(new Response(JSON.stringify({ buttons: dock.map(([text, group]) => ({ macro: text, text, group, paused: false })) }),
+        { headers: { "Content-Type": "application/json" } }))
+    : realFetch(url, opts);
   // headless capture runs on simulated time, so the fps badges would read nonsense: hide them
   document.head.insertAdjacentHTML("beforeend", "<style>.fps{display:none!important}</style>");
   // ?tab=cam opens the Camera tab once the app has loaded

@@ -33,7 +33,7 @@ Run `make.py` again after a UI change in obs-remote and the screenshots show the
 
 ## How the tools work
 - **`pictures.py`** draws one large hall with Pillow and crops it the way a PTZ camera would frame it. It also writes `demo-data.js`: the views as base64 pictures, plus preset thumbnails.
-- **`fake-obs.js`** replaces the browser's `WebSocket` with a pretend OBS. It answers the app's obs-websocket requests from that data: six scenes in Studio Mode, two obs-ptz cameras with presets, moving audio meters, and a live stream and recording.
+- **`fake-obs.js`** replaces the browser's `WebSocket` with a pretend OBS. It answers the app's obs-websocket requests from that data: six scenes in Studio Mode, two obs-ptz cameras with presets, moving audio meters, a live stream and recording, and Advanced Scene Switcher (off). It also answers the app's `/api/dock-buttons` request with a few made-up dock buttons, so the Buttons tab shows.
 - **`make.py`** loads the real app from obs-remote with the fake OBS into a 390 px frame and screenshots it with headless Edge. `installer.png` is a copy of what obs-remote's `setup/install.ps1` prints, with a real QR code from its `setup/qr.py`.
 
 To change what the screenshots show, edit the demo data in `fake-obs.js` (scene names, cameras, presets, levels) or the views in `pictures.py`.
