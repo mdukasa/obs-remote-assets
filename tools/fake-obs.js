@@ -35,6 +35,7 @@
         { inputName: "CAM 1", inputKindCaps: 1 }, { inputName: "CAM 2", inputKindCaps: 1 }, { inputName: "Slides", inputKindCaps: 1 }] };
       case "GetSpecialInputs": return { desktop1: "Desktop Audio", mic1: "Mic/Aux" };
       case "GetInputMute": return { inputMuted: d.inputName === "Radio mic" };
+      case "GetInputAudioMonitorType": return { monitorType: d.inputName === "Lectern mic" ? "OBS_MONITORING_TYPE_MONITOR_AND_OUTPUT" : "OBS_MONITORING_TYPE_NONE" };
       case "GetSceneItemList": return { sceneItems: (items[d.sceneName] || []).map(n => ({ sourceName: n, sceneItemEnabled: true, sourceType: "OBS_SOURCE_TYPE_INPUT" })) };
       case "GetSourceActive": return { videoActive: true, videoShowing: true };
       case "GetSourceFilterList": return { filters: [{ filterKind: "ca.secretlab.obs-ptz.onvif", filterSettings: { pan_speed_max: 1, tilt_speed_max: 1 } }] };
@@ -84,8 +85,11 @@
     : realFetch(url, opts);
   // headless capture runs on simulated time, so the fps badges would read nonsense: hide them
   document.head.insertAdjacentHTML("beforeend", "<style>.fps{display:none!important}</style>");
-  // ?tab=cam opens the Camera tab once the app has loaded
+  // ?tab=cam / ?tab=audio opens that tab once the app has loaded
   addEventListener("load", () => setTimeout(() => {
     if (location.search.includes("tab=cam")) document.querySelector('[data-tab="tabCam"]').click();
+    if (location.search.includes("tab=audio")) document.querySelector('[data-tab="tabAudio"]').click();
+    // &listen shows Listen playing (there's no server here to stream from, so only its look)
+    if (location.search.includes("listen")) setTimeout(() => { player.on = true; renderListen() }, 300);
   }, 300));
 })();
