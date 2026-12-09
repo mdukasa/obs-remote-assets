@@ -32,9 +32,16 @@ import qr  # noqa: E402
 def demo_page():
     with open(os.path.join(REPO, "www", "index.html"), encoding="utf-8") as f:
         page = f.read()
-    marker = "<script>\n\"use strict\";"
-    assert marker in page, "app script start not found"
-    page = page.replace(marker, '<script src="demo-data.js"></script><script src="fake-obs.js"></script>\n' + marker, 1)
+    # Since obs-remote 1.15 the app is index.html + app.css + js/*.js. demo.html lives here, so a <base> points its
+    # relative links at the checkout's www/, and the two demo scripts go in by full file URL, before the app's first
+    # script. (Before 1.15 the app was one inline <script>: older checkouts still work.)
+    from pathlib import Path
+    here = Path(HERE).as_uri() + "/"
+    demo = '<script src="%sdemo-data.js"></script><script src="%sfake-obs.js"></script>\n' % (here, here)
+    marker = next((m for m in ('<script src="js/', "<script>\n\"use strict\";") if m in page), None)
+    assert marker, "app script start not found"
+    page = page.replace(marker, demo + marker, 1)
+    page = page.replace("<head>", '<head>\n<base href="%s/">' % Path(REPO, "www").as_uri(), 1)
     path = os.path.join(HERE, "demo.html")
     with open(path, "w", encoding="utf-8") as f:
         f.write(page)
