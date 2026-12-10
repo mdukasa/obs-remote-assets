@@ -13,7 +13,7 @@ Pictures and mockup tools for [OBS Remote](https://github.com/mdukasa/obs-remote
 ## What's here
 | Folder | Contents |
 |---|---|
-| `screenshots/` | Finished phone shots of the app: `live.png` and `camera.png` (780×2000, a 390 px phone at 2×), `installer.png`, the setup window (obs-remote 1.11+) when everything is ready, with a working QR code for `http://192.168.1.50:8765/` and a made-up login, and `setup-first-run.png`, the same window on a PC that isn't set up yet. |
+| `screenshots/` | Finished phone shots of the app: `live.png` and `camera.png` (780×1760, a 390 px phone at 2×), `desktop.png` (2560×1600, the computer layout of obs-remote 1.17+ at 1280×800, 2×), `installer.png`, the setup window (obs-remote 1.11+) when everything is ready, with a working QR code for `http://192.168.1.50:8765/` and a made-up login, and `setup-first-run.png`, the same window on a PC that isn't set up yet. |
 | `venue/venue.jpg` | The whole made-up hall, 3200×1800. |
 | `venue/views/` | Camera views of the hall at 1920×1080: `wide`, `stage`, `lectern`, `lectern-lower-third`, `speaker`, `guest`, `screen`, `audience`. The close-ups are enlarged crops, so they're a little soft. |
 | `tools/` | The scripts that make all of the above. |

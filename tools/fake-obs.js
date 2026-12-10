@@ -83,12 +83,22 @@
     ? Promise.resolve(new Response(JSON.stringify({ buttons: dock.map(([text, group]) => ({ macro: text, text, group, paused: false })) }),
         { headers: { "Content-Type": "application/json" } }))
     : realFetch(url, opts);
+  // the phone shots run in a desktop browser with a mouse: in a phone-sized frame, answer the app's "mouse?"
+  // question (keys.js FINE) as a finger would, so it shows the phone's wording (tap, hold) and no hover
+  if (innerWidth < 600) {
+    const realMM = matchMedia.bind(window);
+    window.matchMedia = q => /hover:\s*hover|pointer:\s*fine/.test(q)
+      ? { matches: false, media: q, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }
+      : realMM(q);
+  }
   // headless capture runs on simulated time, so the fps badges would read nonsense: hide them
   document.head.insertAdjacentHTML("beforeend", "<style>.fps{display:none!important}</style>");
   // ?tab=cam / ?tab=audio opens that tab once the app has loaded
   addEventListener("load", () => setTimeout(() => {
     if (location.search.includes("tab=cam")) document.querySelector('[data-tab="tabCam"]').click();
     if (location.search.includes("tab=audio")) document.querySelector('[data-tab="tabAudio"]').click();
+    // the tab bar's blue capsule slides to the new tab; a still picture wants it already there
+    if (typeof placeNavInd === "function") placeNavInd(true);
     // &listen shows Listen playing (there's no server here to stream from, so only its look)
     if (location.search.includes("listen")) setTimeout(() => { player.on = true; renderListen() }, 300);
   }, 300));

@@ -129,6 +129,13 @@ def phone(out, h, query=""):
     print("wrote", os.path.relpath(out, ROOT))
 
 
+def desktop(out, w=1280, h=800):
+    """The app as a computer shows it (obs-remote 1.17+): Switcher, side panel and mixer in one window."""
+    shoot(os.path.join(HERE, "demo.html"), out, w, h)
+    Image.open(out).convert("RGB").save(out, optimize=True)
+    print("wrote", os.path.relpath(out, ROOT))
+
+
 def trimmed(out, page, w, h):
     shoot(page, out, w, h)
     im = Image.open(out).convert("RGB")
@@ -161,9 +168,11 @@ def main():
         sys.exit("Microsoft Edge not found")
     os.makedirs(OUT, exist_ok=True)
     demo_page()
-    # 840 px: the Camera tab ends just above the tab bar; both shots the same height so they sit level in the README
-    phone(os.path.join(OUT, "live.png"), 840)
-    phone(os.path.join(OUT, "camera.png"), 840, "?tab=cam")
+    # 880 px: the Camera tab's Speed row ends just above the floating tab bar (obs-remote 1.17); both shots the
+    # same height so they sit level in the README
+    phone(os.path.join(OUT, "live.png"), 880)
+    phone(os.path.join(OUT, "camera.png"), 880, "?tab=cam")
+    desktop(os.path.join(OUT, "desktop.png"))
     # installer.png keeps its name (older obs-remote READMEs link to it); since 1.11 it shows the setup window
     # Heights end each shot in the gap before the "Optional" heading.
     framed(os.path.join(OUT, "installer.png"), setup_page(), 880, 990)
